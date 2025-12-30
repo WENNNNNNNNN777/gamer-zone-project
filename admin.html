@@ -1,0 +1,1406 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GamerZone Admin - Dashboard</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #0a0a14;
+            color: #fff;
+            min-height: 100vh;
+        }
+        
+        .admin-container {
+            display: flex;
+            min-height: 100vh;
+        }
+        
+        /* Sidebar */
+        .sidebar {
+            width: 250px;
+            background: #1a1a2e;
+            border-right: 2px solid #00ff88;
+            padding: 20px;
+        }
+        
+        .admin-logo {
+            text-align: center;
+            padding: 20px 0;
+            border-bottom: 1px solid #2a2a3e;
+            margin-bottom: 30px;
+        }
+        
+        .admin-logo h2 {
+            background: linear-gradient(45deg, #00ff88, #00ccff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .admin-logo span {
+            color: #ff4757;
+        }
+        
+        .admin-menu {
+            list-style: none;
+        }
+        
+        .admin-menu li {
+            margin-bottom: 10px;
+        }
+        
+        .admin-menu a {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 15px;
+            color: #b0b0d0;
+            text-decoration: none;
+            border-radius: 8px;
+            transition: all 0.3s;
+        }
+        
+        .admin-menu a:hover, .admin-menu a.active {
+            background: rgba(0, 255, 136, 0.1);
+            color: #00ff88;
+        }
+        
+        .admin-menu i {
+            width: 20px;
+        }
+        
+        /* Main Content */
+        .main-content {
+            flex: 1;
+            padding: 20px;
+            overflow-y: auto;
+        }
+        
+        .admin-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px;
+            background: #1a1a2e;
+            border-radius: 15px;
+            margin-bottom: 30px;
+            border: 1px solid #2a2a3e;
+        }
+        
+        .admin-header h1 {
+            font-size: 1.8rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .admin-header h1 i {
+            color: #00ff88;
+        }
+        
+        .live-badge {
+            background: #ff4757;
+            color: white;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+        
+        /* Stats Grid */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+        
+        .stat-card {
+            background: #1a1a2e;
+            padding: 25px;
+            border-radius: 15px;
+            text-align: center;
+            border: 1px solid #2a2a3e;
+            transition: all 0.3s;
+        }
+        
+        .stat-card:hover {
+            border-color: #00ff88;
+            transform: translateY(-5px);
+        }
+        
+        .stat-icon {
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(45deg, #00ff88, #00ccff);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 15px;
+            font-size: 1.3rem;
+        }
+        
+        .stat-value {
+            font-size: 2.5rem;
+            font-weight: bold;
+            background: linear-gradient(45deg, #00ff88, #00ccff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 10px;
+        }
+        
+        .stat-label {
+            color: #b0b0d0;
+            font-size: 0.9rem;
+        }
+        
+        /* Data Table */
+        .data-table-container {
+            background: #1a1a2e;
+            border-radius: 15px;
+            padding: 20px;
+            margin-bottom: 30px;
+            border: 1px solid #2a2a3e;
+        }
+        
+        .table-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+        
+        .table-header h3 {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .table-actions {
+            display: flex;
+            gap: 10px;
+        }
+        
+        .admin-btn {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: all 0.3s;
+        }
+        
+        .btn-primary {
+            background: linear-gradient(45deg, #00ff88, #00ccff);
+            color: #1a1a2e;
+        }
+        
+        .btn-danger {
+            background: linear-gradient(45deg, #ff4757, #ff6b81);
+            color: white;
+        }
+        
+        .btn-secondary {
+            background: transparent;
+            border: 2px solid #00ff88;
+            color: #00ff88;
+        }
+        
+        .admin-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+        }
+        
+        .data-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        
+        .data-table th {
+            background: #0a0a14;
+            padding: 15px;
+            text-align: left;
+            color: #00ff88;
+            border-bottom: 2px solid #00ff88;
+        }
+        
+        .data-table td {
+            padding: 15px;
+            border-bottom: 1px solid #2a2a3e;
+        }
+        
+        .data-table tr:hover {
+            background: rgba(0, 255, 136, 0.05);
+        }
+        
+        .device-badge {
+            padding: 5px 10px;
+            border-radius: 15px;
+            font-size: 0.8rem;
+            font-weight: bold;
+        }
+        
+        .mobile {
+            background: rgba(0, 204, 255, 0.2);
+            color: #00ccff;
+        }
+        
+        .desktop {
+            background: rgba(0, 255, 136, 0.2);
+            color: #00ff88;
+        }
+        
+        .gps-data {
+            font-family: monospace;
+            font-size: 0.9rem;
+        }
+        
+        /* Map Container */
+        .map-container {
+            background: #1a1a2e;
+            border-radius: 15px;
+            padding: 20px;
+            margin-bottom: 30px;
+            border: 1px solid #2a2a3e;
+            height: 400px;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .map-placeholder {
+            flex: 1;
+            background: #0a0a14;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-top: 20px;
+        }
+        
+        .map-placeholder i {
+            font-size: 3rem;
+            color: #00ff88;
+            margin-bottom: 20px;
+        }
+        
+        /* Export Section */
+        .export-section {
+            background: #1a1a2e;
+            border-radius: 15px;
+            padding: 30px;
+            margin-bottom: 30px;
+            border: 1px solid #2a2a3e;
+        }
+        
+        .export-options {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+        
+        .export-card {
+            background: #0a0a14;
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+            border: 1px solid #2a2a3e;
+            transition: all 0.3s;
+            cursor: pointer;
+        }
+        
+        .export-card:hover {
+            border-color: #00ff88;
+            transform: translateY(-5px);
+        }
+        
+        .export-card i {
+            font-size: 2rem;
+            margin-bottom: 15px;
+            color: #00ff88;
+        }
+        
+        /* Settings Section */
+        .settings-section {
+            background: #1a1a2e;
+            border-radius: 15px;
+            padding: 30px;
+            border: 1px solid #2a2a3e;
+        }
+        
+        .setting-group {
+            margin-bottom: 30px;
+        }
+        
+        .setting-group h4 {
+            margin-bottom: 15px;
+            color: #00ff88;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .setting-item {
+            background: #0a0a14;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 10px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .toggle-switch {
+            position: relative;
+            display: inline-block;
+            width: 50px;
+            height: 24px;
+        }
+        
+        .toggle-switch input {
+            opacity: 0;
+            width: 0;
+            height: 0;
+        }
+        
+        .toggle-slider {
+            position: absolute;
+            cursor: pointer;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: #2a2a3e;
+            transition: .4s;
+            border-radius: 24px;
+        }
+        
+        .toggle-slider:before {
+            position: absolute;
+            content: "";
+            height: 16px;
+            width: 16px;
+            left: 4px;
+            bottom: 4px;
+            background-color: white;
+            transition: .4s;
+            border-radius: 50%;
+        }
+        
+        input:checked + .toggle-slider {
+            background-color: #00ff88;
+        }
+        
+        input:checked + .toggle-slider:before {
+            transform: translateX(26px);
+        }
+        
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            backdrop-filter: blur(5px);
+        }
+        
+        .modal-content {
+            background: #1a1a2e;
+            margin: 10% auto;
+            padding: 40px;
+            border-radius: 20px;
+            width: 90%;
+            max-width: 500px;
+            border: 2px solid #00ff88;
+            position: relative;
+        }
+        
+        .modal-content h3 {
+            color: #00ff88;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .close {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            color: #ff4757;
+            font-size: 28px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+        
+        .modal-actions {
+            display: flex;
+            gap: 15px;
+            margin-top: 30px;
+        }
+        
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .admin-container {
+                flex-direction: column;
+            }
+            
+            .sidebar {
+                width: 100%;
+                border-right: none;
+                border-bottom: 2px solid #00ff88;
+            }
+            
+            .admin-menu {
+                display: flex;
+                flex-wrap: wrap;
+                gap: 10px;
+            }
+            
+            .admin-menu li {
+                margin-bottom: 0;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .stats-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .table-actions {
+                flex-direction: column;
+            }
+            
+            .data-table {
+                display: block;
+                overflow-x: auto;
+            }
+            
+            .export-options {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .admin-header {
+                flex-direction: column;
+                gap: 15px;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="admin-container">
+        <!-- Sidebar -->
+        <div class="sidebar">
+            <div class="admin-logo">
+                <h2>Gamer<span>Zone</span> Admin</h2>
+                <p style="color:#b0b0d0; font-size:0.9rem; margin-top:5px;">Dashboard</p>
+            </div>
+            
+            <ul class="admin-menu">
+                <li><a href="#" class="active" onclick="showSection('dashboard')">
+                    <i class="fas fa-tachometer-alt"></i> Dashboard
+                </a></li>
+                <li><a href="#" onclick="showSection('gamers')">
+                    <i class="fas fa-users"></i> Gamers Data
+                </a></li>
+                <li><a href="#" onclick="showSection('locations')">
+                    <i class="fas fa-map-marker-alt"></i> Locations
+                </a></li>
+                <li><a href="#" onclick="showSection('export')">
+                    <i class="fas fa-download"></i> Export Data
+                </a></li>
+                <li><a href="#" onclick="showSection('settings')">
+                    <i class="fas fa-cog"></i> Settings
+                </a></li>
+            </ul>
+            
+            <div style="margin-top: 50px; padding: 15px; background: rgba(0, 255, 136, 0.1); border-radius: 10px;">
+                <div class="live-badge">
+                    <i class="fas fa-circle"></i> LIVE TRACKING
+                </div>
+                <p style="font-size: 0.8rem; color: #b0b0d0; margin-top: 10px;">
+                    Data updates in real-time
+                </p>
+            </div>
+        </div>
+        
+        <!-- Main Content -->
+        <div class="main-content">
+            <!-- Dashboard Section -->
+            <div id="dashboard-section">
+                <div class="admin-header">
+                    <h1><i class="fas fa-tachometer-alt"></i> GamerZone Admin Dashboard</h1>
+                    <div class="live-badge">
+                        <i class="fas fa-sync-alt fa-spin"></i> Auto-Refresh: ON
+                    </div>
+                </div>
+                
+                <!-- Stats Grid -->
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-users"></i>
+                        </div>
+                        <div class="stat-value" id="total-gamers">0</div>
+                        <div class="stat-label">Total Gamers</div>
+                    </div>
+                    
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-mobile-alt"></i>
+                        </div>
+                        <div class="stat-value" id="mobile-users">0</div>
+                        <div class="stat-label">Mobile Users</div>
+                    </div>
+                    
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-map-marker-alt"></i>
+                        </div>
+                        <div class="stat-value" id="locations-tracked">0</div>
+                        <div class="stat-label">Locations</div>
+                    </div>
+                    
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-gamepad"></i>
+                        </div>
+                        <div class="stat-value" id="events-tracked">0</div>
+                        <div class="stat-label">Events Tracked</div>
+                    </div>
+                </div>
+                
+                <!-- Recent Activity -->
+                <div class="data-table-container">
+                    <div class="table-header">
+                        <h3><i class="fas fa-history"></i> Recent Activity</h3>
+                        <div class="table-actions">
+                            <button class="admin-btn btn-primary" onclick="refreshData()">
+                                <i class="fas fa-sync-alt"></i> Refresh
+                            </button>
+                            <button class="admin-btn btn-secondary" onclick="clearData()">
+                                <i class="fas fa-trash"></i> Clear
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div style="overflow-x: auto;">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>Time</th>
+                                    <th>Gamer ID</th>
+                                    <th>IP Address</th>
+                                    <th>Location</th>
+                                    <th>Device</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="activity-table">
+                                <!-- Data akan dimasukkan di sini -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+                
+                <!-- Map Visualization -->
+                <div class="map-container">
+                    <h3><i class="fas fa-globe-asia"></i> Gamers Location Map</h3>
+                    <div class="map-placeholder" id="map-view">
+                        <div style="text-align: center;">
+                            <i class="fas fa-map-marked-alt"></i>
+                            <p>Location data visualization</p>
+                            <p style="font-size: 0.9rem; color: #b0b0d0; margin-top: 10px;">
+                                GPS coordinates will be displayed here
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Gamers Data Section -->
+            <div id="gamers-section" style="display: none;">
+                <div class="admin-header">
+                    <h1><i class="fas fa-users"></i> Gamers Database</h1>
+                    <div class="table-actions">
+                        <button class="admin-btn btn-primary" onclick="exportGamersCSV()">
+                            <i class="fas fa-file-csv"></i> Export CSV
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="data-table-container">
+                    <div class="table-header">
+                        <h3><i class="fas fa-database"></i> All Gamers Data</h3>
+                        <div class="table-actions">
+                            <input type="text" placeholder="Search gamer..." id="searchGamer" 
+                                   style="padding: 10px; background: #0a0a14; border: 1px solid #2a2a3e; 
+                                          border-radius: 8px; color: white; width: 200px;">
+                        </div>
+                    </div>
+                    
+                    <div style="overflow-x: auto;">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>First Seen</th>
+                                    <th>Last Activity</th>
+                                    <th>IP</th>
+                                    <th>Device</th>
+                                    <th>Games</th>
+                                    <th>Events</th>
+                                </tr>
+                            </thead>
+                            <tbody id="gamers-table">
+                                <!-- Data gamers akan dimasukkan di sini -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Locations Section -->
+            <div id="locations-section" style="display: none;">
+                <div class="admin-header">
+                    <h1><i class="fas fa-map-marker-alt"></i> Location Tracking</h1>
+                    <div class="table-actions">
+                        <button class="admin-btn btn-primary" onclick="viewMapData()">
+                            <i class="fas fa-map"></i> View on Map
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="data-table-container">
+                    <div class="table-header">
+                        <h3><i class="fas fa-location-crosshairs"></i> GPS Locations</h3>
+                        <div class="table-actions">
+                            <button class="admin-btn btn-secondary" onclick="filterByAccuracy()">
+                                <i class="fas fa-filter"></i> Filter by Accuracy
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div style="overflow-x: auto;">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>Timestamp</th>
+                                    <th>Gamer ID</th>
+                                    <th>Coordinates</th>
+                                    <th>Accuracy</th>
+                                    <th>City (Estimate)</th>
+                                    <th>Source</th>
+                                </tr>
+                            </thead>
+                            <tbody id="locations-table">
+                                <!-- Data lokasi akan dimasukkan di sini -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Export Section -->
+            <div id="export-section" style="display: none;">
+                <div class="admin-header">
+                    <h1><i class="fas fa-download"></i> Data Export</h1>
+                </div>
+                
+                <div class="export-section">
+                    <h3><i class="fas fa-file-export"></i> Export Options</h3>
+                    <p style="color: #b0b0d0; margin-bottom: 20px;">Export data untuk analisis lebih lanjut</p>
+                    
+                    <div class="export-options">
+                        <div class="export-card" onclick="exportJSON()">
+                            <i class="fas fa-file-code"></i>
+                            <h4>JSON Format</h4>
+                            <p>Full data dengan semua detail</p>
+                        </div>
+                        
+                        <div class="export-card" onclick="exportCSV()">
+                            <i class="fas fa-file-csv"></i>
+                            <h4>CSV Format</h4>
+                            <p>Untuk spreadsheet & analisis</p>
+                        </div>
+                        
+                        <div class="export-card" onclick="exportExcel()">
+                            <i class="fas fa-file-excel"></i>
+                            <h4>Excel Format</h4>
+                            <p>Formatted untuk reporting</p>
+                        </div>
+                        
+                        <div class="export-card" onclick="backupData()">
+                            <i class="fas fa-save"></i>
+                            <h4>Backup</h4>
+                            <p>Simpan semua data lokal</p>
+                        </div>
+                    </div>
+                    
+                    <div style="margin-top: 30px;">
+                        <h4><i class="fas fa-filter"></i> Filter Data</h4>
+                        <div style="display: flex; gap: 15px; margin-top: 15px;">
+                            <input type="date" id="dateFrom" style="flex:1; padding:10px; background:#0a0a14; 
+                                   border:1px solid #2a2a3e; border-radius:8px; color:white;">
+                            <input type="date" id="dateTo" style="flex:1; padding:10px; background:#0a0a14; 
+                                   border:1px solid #2a2a3e; border-radius:8px; color:white;">
+                            <button class="admin-btn btn-primary" onclick="applyDateFilter()">
+                                <i class="fas fa-check"></i> Apply
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Settings Section -->
+            <div id="settings-section" style="display: none;">
+                <div class="admin-header">
+                    <h1><i class="fas fa-cog"></i> Admin Settings</h1>
+                </div>
+                
+                <div class="settings-section">
+                    <div class="setting-group">
+                        <h4><i class="fas fa-shield-alt"></i> Security</h4>
+                        
+                        <div class="setting-item">
+                            <div>
+                                <strong>Admin Password</strong>
+                                <p style="color: #b0b0d0; font-size: 0.9rem;">Change admin access password</p>
+                            </div>
+                            <button class="admin-btn btn-secondary" onclick="changePassword()">
+                                Change
+                            </button>
+                        </div>
+                        
+                        <div class="setting-item">
+                            <div>
+                                <strong>Auto-Lock</strong>
+                                <p style="color: #b0b0d0; font-size: 0.9rem;">Lock admin panel after inactivity</p>
+                            </div>
+                            <label class="toggle-switch">
+                                <input type="checkbox" checked>
+                                <span class="toggle-slider"></span>
+                            </label>
+                        </div>
+                    </div>
+                    
+                    <div class="setting-group">
+                        <h4><i class="fas fa-bell"></i> Notifications</h4>
+                        
+                        <div class="setting-item">
+                            <div>
+                                <strong>New Gamer Alert</strong>
+                                <p style="color: #b0b0d0; font-size: 0.9rem;">Notify when new gamer joins</p>
+                            </div>
+                            <label class="toggle-switch">
+                                <input type="checkbox" checked>
+                                <span class="toggle-slider"></span>
+                            </label>
+                        </div>
+                        
+                        <div class="setting-item">
+                            <div>
+                                <strong>Location Alert</strong>
+                                <p style="color: #b0b0d0; font-size: 0.9rem;">Alert on new GPS locations</p>
+                            </div>
+                            <label class="toggle-switch">
+                                <input type="checkbox" checked>
+                                <span class="toggle-slider"></span>
+                            </label>
+                        </div>
+                    </div>
+                    
+                    <div class="setting-group">
+                        <h4><i class="fas fa-database"></i> Data Management</h4>
+                        
+                        <div class="setting-item">
+                            <div>
+                                <strong>Auto-Cleanup</strong>
+                                <p style="color: #b0b0d0; font-size: 0.9rem;">Automatically remove old data</p>
+                            </div>
+                            <label class="toggle-switch">
+                                <input type="checkbox">
+                                <span class="toggle-slider"></span>
+                            </label>
+                        </div>
+                        
+                        <div class="setting-item">
+                            <div>
+                                <strong>Data Retention</strong>
+                                <p style="color: #b0b0d0; font-size: 0.9rem;">Days to keep data: 30</p>
+                            </div>
+                            <button class="admin-btn btn-secondary" onclick="changeRetention()">
+                                Edit
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="setting-group">
+                        <h4><i class="fas fa-palette"></i> Appearance</h4>
+                        
+                        <div class="setting-item">
+                            <div>
+                                <strong>Dark Mode</strong>
+                                <p style="color: #b0b0d0; font-size: 0.9rem;">Admin panel theme</p>
+                            </div>
+                            <label class="toggle-switch">
+                                <input type="checkbox" checked>
+                                <span class="toggle-slider"></span>
+                            </label>
+                        </div>
+                        
+                        <div class="setting-item">
+                            <div>
+                                <strong>Auto-Refresh</strong>
+                                <p style="color: #b0b0d0; font-size: 0.9rem;">Refresh data every 30s</p>
+                            </div>
+                            <label class="toggle-switch">
+                                <input type="checkbox" checked>
+                                <span class="toggle-slider"></span>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Confirmation Modal -->
+    <div id="confirmModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal()">&times;</span>
+            <h3><i class="fas fa-exclamation-triangle"></i> Confirmation</h3>
+            <p id="confirmMessage">Are you sure you want to perform this action?</p>
+            <div class="modal-actions">
+                <button class="admin-btn btn-danger" onclick="confirmAction(true)">
+                    Confirm
+                </button>
+                <button class="admin-btn btn-secondary" onclick="confirmAction(false)">
+                    Cancel
+                </button>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        // Global variables
+        let allData = {};
+        let currentAction = null;
+        
+        // Initialize
+        document.addEventListener('DOMContentLoaded', () => {
+            loadData();
+            
+            // Auto-refresh every 30 seconds
+            setInterval(loadData, 30000);
+            
+            // Check if accessed directly
+            checkAccess();
+        });
+        
+        function checkAccess() {
+            // Simple password check
+            const savedPassword = localStorage.getItem('gamer_admin_password');
+            if (!savedPassword || savedPassword !== 'wenzzyy') {
+                const password = prompt('Enter admin password:');
+                if (password !== 'wenzzyy') {
+                    alert('Access denied!');
+                    window.location.href = 'index.html';
+                    return;
+                }
+                localStorage.setItem('gamer_admin_password', password);
+            }
+        }
+        
+        function showSection(sectionId) {
+            // Hide all sections
+            document.querySelectorAll('.main-content > div').forEach(div => {
+                div.style.display = 'none';
+            });
+            
+            // Show selected section
+            document.getElementById(sectionId + '-section').style.display = 'block';
+            
+            // Update menu
+            document.querySelectorAll('.admin-menu a').forEach(link => {
+                link.classList.remove('active');
+            });
+            event.target.classList.add('active');
+        }
+        
+        async function loadData() {
+            try {
+                // Load data dari tracker
+                if (window.gamerTracker) {
+                    allData = window.gamerTracker.getAllData();
+                } else {
+                    // Fallback: load dari localStorage
+                    allData = {
+                        gamers: JSON.parse(localStorage.getItem('gamer_zone_data') || '[]'),
+                        locations: JSON.parse(localStorage.getItem('gamer_location_data') || '[]'),
+                        events: JSON.parse(localStorage.getItem('gamer_events') || '[]')
+                    };
+                }
+                
+                updateDashboard();
+                updateActivityTable();
+                updateGamersTable();
+                updateLocationsTable();
+                
+                console.log('Data loaded:', allData);
+                
+            } catch (error) {
+                console.error('Load data error:', error);
+                alert('Error loading data: ' + error.message);
+            }
+        }
+        
+        function updateDashboard() {
+            const gamers = allData.gamers || [];
+            const locations = allData.locations || [];
+            const events = allData.events || [];
+            
+            // Update stats
+            document.getElementById('total-gamers').textContent = 
+                [...new Set(gamers.map(g => g.gamerId))].length;
+            
+            document.getElementById('mobile-users').textContent = 
+                gamers.filter(g => g.device && g.device.isMobile).length;
+            
+            document.getElementById('locations-tracked').textContent = 
+                locations.filter(l => l.success).length;
+            
+            document.getElementById('events-tracked').textContent = 
+                events.length;
+        }
+        
+        function updateActivityTable() {
+            const table = document.getElementById('activity-table');
+            const gamers = allData.gamers || [];
+            
+            // Sort by timestamp (newest first)
+            const sorted = [...gamers].sort((a, b) => b.timestamp - a.timestamp);
+            
+            // Take last 10
+            const recent = sorted.slice(0, 10);
+            
+            table.innerHTML = '';
+            
+            recent.forEach(gamer => {
+                const row = document.createElement('tr');
+                
+                const time = new Date(gamer.timestamp).toLocaleTimeString('id-ID');
+                const gamerId = gamer.gamerId ? gamer.gamerId.substring(0, 8) + '...' : 'N/A';
+                const ip = gamer.network?.ip?.address || 'Unknown';
+                
+                let location = 'No GPS';
+                if (gamer.location && gamer.location.latitude) {
+                    location = `${gamer.location.latitude.toFixed(4)}, ${gamer.location.longitude.toFixed(4)}`;
+                }
+                
+                const deviceType = gamer.device?.isMobile ? 'mobile' : 'desktop';
+                const deviceName = gamer.device?.browser || 'Unknown';
+                
+                row.innerHTML = `
+                    <td>${time}</td>
+                    <td>${gamerId}</td>
+                    <td>${ip}</td>
+                    <td class="gps-data">${location}</td>
+                    <td>
+                        <span class="device-badge ${deviceType}">${deviceType}</span>
+                        ${deviceName}
+                    </td>
+                    <td>
+                        <button class="admin-btn btn-secondary" style="padding:5px 10px; font-size:0.8rem;" 
+                                onclick="viewGamerDetails('${gamer.gamerId}')">
+                            <i class="fas fa-eye"></i> View
+                        </button>
+                    </td>
+                `;
+                
+                table.appendChild(row);
+            });
+        }
+        
+        function updateGamersTable() {
+            const table = document.getElementById('gamers-table');
+            const gamers = allData.gamers || [];
+            
+            // Group by gamerId
+            const gamersMap = new Map();
+            
+            gamers.forEach(gamer => {
+                if (!gamer.gamerId) return;
+                
+                if (!gamersMap.has(gamer.gamerId)) {
+                    gamersMap.set(gamer.gamerId, {
+                        id: gamer.gamerId,
+                        firstSeen: gamer.timestamp,
+                        lastActivity: gamer.timestamp,
+                        ip: gamer.network?.ip?.address || 'Unknown',
+                        device: gamer.device?.isMobile ? 'Mobile' : 'Desktop',
+                        games: gamer.preferences?.games?.join(', ') || 'Unknown',
+                        events: 0
+                    });
+                } else {
+                    const existing = gamersMap.get(gamer.gamerId);
+                    if (gamer.timestamp < existing.firstSeen) {
+                        existing.firstSeen = gamer.timestamp;
+                    }
+                    if (gamer.timestamp > existing.lastActivity) {
+                        existing.lastActivity = gamer.timestamp;
+                    }
+                }
+            });
+            
+            // Count events per gamer
+            const events = allData.events || [];
+            events.forEach(event => {
+                // Assuming event has gamerId property
+                // This would need to be implemented in the tracker
+            });
+            
+            table.innerHTML = '';
+            
+            Array.from(gamersMap.values()).forEach(gamer => {
+                const row = document.createElement('tr');
+                
+                const firstSeen = new Date(gamer.firstSeen).toLocaleDateString('id-ID');
+                const lastActivity = new Date(gamer.lastActivity).toLocaleTimeString('id-ID');
+                
+                row.innerHTML = `
+                    <td>${gamer.id.substring(0, 12)}...</td>
+                    <td>${firstSeen}</td>
+                    <td>${lastActivity}</td>
+                    <td>${gamer.ip}</td>
+                    <td>${gamer.device}</td>
+                    <td>${gamer.games}</td>
+                    <td>${gamer.events}</td>
+                `;
+                
+                table.appendChild(row);
+            });
+        }
+        
+        function updateLocationsTable() {
+            const table = document.getElementById('locations-table');
+            const locations = allData.locations || [];
+            
+            // Filter successful locations
+            const successful = locations.filter(l => l.success && l.latitude && l.longitude);
+            
+            // Sort by timestamp (newest first)
+            const sorted = [...successful].sort((a, b) => b.timestamp - a.timestamp);
+            
+            table.innerHTML = '';
+            
+            sorted.forEach(loc => {
+                const row = document.createElement('tr');
+                
+                const time = new Date(loc.timestamp).toLocaleString('id-ID');
+                const gamerId = loc.gamerId ? loc.gamerId.substring(0, 8) + '...' : 'N/A';
+                const coords = `${loc.latitude.toFixed(6)}, ${loc.longitude.toFixed(6)}`;
+                const accuracy = loc.accuracy ? `${Math.round(loc.accuracy)}m` : 'Unknown';
+                
+                // Simple city estimation (in real app, use reverse geocoding)
+                const city = estimateCity(loc.latitude, loc.longitude);
+                
+                row.innerHTML = `
+                    <td>${time}</td>
+                    <td>${gamerId}</td>
+                    <td class="gps-data">${coords}</td>
+                    <td>${accuracy}</td>
+                    <td>${city}</td>
+                    <td>${loc.source || 'GPS'}</td>
+                `;
+                
+                table.appendChild(row);
+            });
+        }
+        
+        function estimateCity(lat, lng) {
+            // Simple estimation based on coordinates
+            // In real app, use reverse geocoding API
+            if (lat < 0 && lng > 100) {
+                return 'Indonesia';
+            }
+            return 'Unknown';
+        }
+        
+        function viewGamerDetails(gamerId) {
+            const gamers = allData.gamers || [];
+            const gamerData = gamers.filter(g => g.gamerId === gamerId);
+            
+            if (gamerData.length === 0) {
+                alert('Gamer not found');
+                return;
+            }
+            
+            const latest = gamerData[gamerData.length - 1];
+            
+            const details = `
+GAMER DETAILS:
+ID: ${latest.gamerId}
+First Seen: ${new Date(gamerData[0].timestamp).toLocaleString()}
+Last Active: ${new Date(latest.timestamp).toLocaleString()}
+IP: ${latest.network?.ip?.address || 'Unknown'}
+Device: ${latest.device?.browser || 'Unknown'} (${latest.device?.isMobile ? 'Mobile' : 'Desktop'})
+Location: ${latest.location ? `${latest.location.latitude}, ${latest.location.longitude}` : 'Not available'}
+Games: ${latest.preferences?.games?.join(', ') || 'Unknown'}
+            `;
+            
+            alert(details);
+        }
+        
+        function refreshData() {
+            loadData();
+            showNotification('Data refreshed!', 'success');
+        }
+        
+        function clearData() {
+            showConfirmModal('Clear all tracking data? This action cannot be undone.', () => {
+                localStorage.removeItem('gamer_zone_data');
+                localStorage.removeItem('gamer_location_data');
+                localStorage.removeItem('gamer_events');
+                allData = { gamers: [], locations: [], events: [] };
+                updateDashboard();
+                updateActivityTable();
+                updateGamersTable();
+                updateLocationsTable();
+                showNotification('All data cleared!', 'success');
+            });
+        }
+        
+        function exportJSON() {
+            const dataStr = JSON.stringify(allData, null, 2);
+            downloadFile('gamerzone-data.json', dataStr, 'application/json');
+            showNotification('JSON exported!', 'success');
+        }
+        
+        function exportCSV() {
+            // Convert gamers to CSV
+            let csv = 'GamerID,FirstSeen,LastActivity,IP,Device,Games\n';
+            
+            const gamers = allData.gamers || [];
+            const gamersMap = new Map();
+            
+            gamers.forEach(gamer => {
+                if (!gamer.gamerId) return;
+                
+                if (!gamersMap.has(gamer.gamerId)) {
+                    gamersMap.set(gamer.gamerId, {
+                        id: gamer.gamerId,
+                        firstSeen: gamer.timestamp,
+                        lastActivity: gamer.timestamp,
+                        ip: gamer.network?.ip?.address || 'Unknown',
+                        device: gamer.device?.isMobile ? 'Mobile' : 'Desktop',
+                        games: gamer.preferences?.games?.join(', ') || 'Unknown'
+                    });
+                }
+            });
+            
+            Array.from(gamersMap.values()).forEach(gamer => {
+                csv += `"${gamer.id}","${new Date(gamer.firstSeen).toISOString()}","${new Date(gamer.lastActivity).toISOString()}","${gamer.ip}","${gamer.device}","${gamer.games}"\n`;
+            });
+            
+            downloadFile('gamerzone-data.csv', csv, 'text/csv');
+            showNotification('CSV exported!', 'success');
+        }
+        
+        function exportExcel() {
+            alert('Excel export requires additional library. Using CSV for now.');
+            exportCSV();
+        }
+        
+        function backupData() {
+            const backup = {
+                data: allData,
+                backupTime: new Date().toISOString(),
+                version: '1.0'
+            };
+            
+            const dataStr = JSON.stringify(backup, null, 2);
+            downloadFile(`gamerzone-backup-${new Date().toISOString().split('T')[0]}.json`, dataStr, 'application/json');
+            showNotification('Backup created!', 'success');
+        }
+        
+        function downloadFile(filename, content, type) {
+            const blob = new Blob([content], { type: type });
+            const url = URL.createObjectURL(blob);
+            
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = filename;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+        }
+        
+        function showConfirmModal(message, callback) {
+            document.getElementById('confirmMessage').textContent = message;
+            currentAction = callback;
+            document.getElementById('confirmModal').style.display = 'block';
+        }
+        
+        function closeModal() {
+            document.getElementById('confirmModal').style.display = 'none';
+        }
+        
+        function confirmAction(confirmed) {
+            closeModal();
+            if (confirmed && currentAction) {
+                currentAction();
+            }
+            currentAction = null;
+        }
+        
+        function showNotification(message, type) {
+            // Create notification element
+            const notification = document.createElement('div');
+            notification.style.cssText = `
+                position: fixed;
+                top: 20px;
+                right: 20px;
+                background: ${type === 'error' ? '#ff4757' : '#00ff88'};
+                color: #1a1a2e;
+                padding: 15px 20px;
+                border-radius: 8px;
+                z-index: 10001;
+                animation: slideInRight 0.3s ease-out;
+                box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+                font-weight: bold;
+            `;
+            
+            notification.innerHTML = `
+                <i class="fas fa-${type === 'error' ? 'exclamation-circle' : 'check-circle'}"></i>
+                ${message}
+            `;
+            
+            document.body.appendChild(notification);
+            
+            setTimeout(() => {
+                notification.style.animation = 'slideOutRight 0.3s ease-in';
+                setTimeout(() => {
+                    document.body.removeChild(notification);
+                }, 300);
+            }, 3000);
+            
+            // Add CSS animations if not exists
+            if (!document.getElementById('admin-animations')) {
+                const style = document.createElement('style');
+                style.id = 'admin-animations';
+                style.textContent = `
+                    @keyframes slideInRight {
+                        from { transform: translateX(100%); opacity: 0; }
+                        to { transform: translateX(0); opacity: 1; }
+                    }
+                    @keyframes slideOutRight {
+                        from { transform: translateX(0); opacity: 1; }
+                        to { transform: translateX(100%); opacity: 0; }
+                    }
+                `;
+                document.head.appendChild(style);
+            }
+        }
+        
+        // Search functionality
+        document.getElementById('searchGamer').addEventListener('input', function(e) {
+            const searchTerm = e.target.value.toLowerCase();
+            const rows = document.querySelectorAll('#gamers-table tr');
+            
+            rows.forEach(row => {
+                const text = row.textContent.toLowerCase();
+                row.style.display = text.includes(searchTerm) ? '' : 'none';
+            });
+        });
+        
+        function changePassword() {
+            const newPassword = prompt('Enter new admin password:');
+            if (newPassword && newPassword.length >= 6) {
+                localStorage.setItem('gamer_admin_password', newPassword);
+                showNotification('Password changed!', 'success');
+            } else {
+                showNotification('Password must be at least 6 characters', 'error');
+            }
+        }
+        
+        function changeRetention() {
+            const days = prompt('Enter days to keep data (1-365):', '30');
+            if (days && days >= 1 && days <= 365) {
+                localStorage.setItem('data_retention_days', days);
+                showNotification(`Data retention set to ${days} days`, 'success');
+            }
+        }
+        
+        function filterByAccuracy() {
+            const threshold = prompt('Enter maximum accuracy in meters (e.g., 100):', '100');
+            if (threshold) {
+                // Filter logic would go here
+                showNotification(`Filtering locations with accuracy < ${threshold}m`, 'success');
+            }
+        }
+        
+        function viewMapData() {
+            // In real implementation, this would show a map with markers
+            alert('Map visualization would show here with actual GPS data');
+            
+            // Update map placeholder
+            const mapDiv = document.getElementById('map-view');
+            const locations = allData.locations || [];
+            const successful = locations.filter(l => l.success && l.latitude && l.longitude);
+            
+            if (successful.length > 0) {
+                mapDiv.innerHTML = `
+                    <div style="text-align: center; padding: 20px;">
+                        <i class="fas fa-map-marked-alt"></i>
+                        <h4>${successful.length} Locations Found</h4>
+                        <p style="color: #b0b0d0;">
+                            Last location: ${successful[0].latitude.toFixed(4)}, ${successful[0].longitude.toFixed(4)}
+                        </p>
+                        <div style="margin-top: 20px; font-family: monospace; text-align: left; max-height: 200px; overflow-y: auto;">
+                            ${successful.slice(0, 5).map(loc => 
+                                `<div style="padding: 5px 0; border-bottom: 1px solid #2a2a3e;">
+                                    ${loc.latitude.toFixed(6)}, ${loc.longitude.toFixed(6)} (${new Date(loc.timestamp).toLocaleTimeString()})
+                                </div>`
+                            ).join('')}
+                        </div>
+                    </div>
+                `;
+            }
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>New Games 2024 - GamerZone Indonesia</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Navigation Sama -->
+    <header class="gaming-header">
+        <div class="container">
+            <nav class="gaming-nav">
+                <div class="logo">
+                    <i class="fas fa-gamepad"></i>
+                    <h1>Gamer<span>Zone</span></h1>
+                </div>
+                
+                <ul class="nav-menu">
+                    <li><a href="index.html"><i class="fas fa-home"></i> Home</a></li>
+                    <li><a href="article1.html"><i class="fas fa-mobile-alt"></i> Mobile Legends</a></li>
+                    <li><a href="article2.html"><i class="fas fa-crosshairs"></i> PUBG Mobile</a></li>
+                    <li><a href="article3.html" class="active"><i class="fas fa-newspaper"></i> News</a></li>
+                    <li><a href="#" onclick="showTournamentModal()"><i class="fas fa-trophy"></i> Tournament</a></li>
+                </ul>
+                
+                <div class="nav-actions">
+                    <button class="btn-login"><i class="fas fa-user"></i> Login</button>
+                    <button class="btn-register"><i class="fas fa-user-plus"></i> Register</button>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container" style="max-width: 800px; margin: 40px auto;">
+        <article class="gaming-article">
+            <div class="article-header">
+                <div class="article-category news">GAME NEWS</div>
+                <h1>5 Game Mobile Terbaru 2024 yang Wajib Kamu Coba!</h1>
+                
+                <div class="article-meta">
+                    <div class="author">
+                        <img src="https://randomuser.me/api/portraits/women/32.jpg" alt="Author">
+                        <div>
+                            <strong>GameNews_ID</strong>
+                            <span>Game Journalist</span>
+                        </div>
+                    </div>
+                    <div class="meta-info">
+                        <span><i class="far fa-clock"></i> 8 min read</span>
+                        <span><i class="far fa-calendar"></i> Nov 20, 2024</span>
+                        <span><i class="far fa-eye"></i> 25,421 views</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="article-image">
+                <img src="https://images.unsplash.com/photo-1511512578047-dfb367046420?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80" alt="New Mobile Games">
+                <div class="image-caption">New Mobile Games Releasing in 2024</div>
+            </div>
+
+            <div class="article-content">
+                <p class="lead">Tahun 2024 menjadi tahun yang exciting untuk mobile gaming! Berikut 5 game terbaru yang wajib kamu download sekarang juga.</p>
+                
+                <!-- Games List -->
+                <div class="games-list">
+                    <!-- Game 1 -->
+                    <div class="game-card">
+                        <div class="game-number">1</div>
+                        <div class="game-info">
+                            <h3>Cyber Strike: Arena</h3>
+                            <div class="game-meta">
+                                <span class="genre">FPS</span>
+                                <span class="size">2.4 GB</span>
+                                <span class="free">FREE</span>
+                            </div>
+                            <p>Futuristic battle royale dengan graphics next-gen. 100 players, massive map, dan weapon customization.</p>
+                            <button class="btn-download" onclick="downloadGame('Cyber Strike')">
+                                <i class="fas fa-download"></i> Download
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <!-- Game 2 -->
+                    <div class="game-card">
+                        <div class="game-number">2</div>
+                        <div class="game-info">
+                            <h3>Fantasy Legends RPG</h3>
+                            <div class="game-meta">
+                                <span class="genre">MMORPG</span>
+                                <span class="size">3.1 GB</span>
+                                <span class="free">FREE</span>
+                            </div>
+                            <p>Open world RPG dengan story epic. Create your hero, explore vast world, and join guild battles.</p>
+                            <button class="btn-download" onclick="downloadGame('Fantasy Legends')">
+                                <i class="fas fa-download"></i> Download
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <!-- Game 3 -->
+                    <div class="game-card">
+                        <div class="game-number">3</div>
+                        <div class="game-info">
+                            <h3>Racing Extreme 2024</h3>
+                            <div class="game-meta">
+                                <span class="genre">Racing</span>
+                                <span class="size">1.8 GB</span>
+                                <span class="free">FREE</span>
+                            </div>
+                            <p>Realistic racing game with 50+ cars and worldwide tracks. Multiplayer races with real players.</p>
+                            <button class="btn-download" onclick="downloadGame('Racing Extreme')">
+                                <i class="fas fa-download"></i> Download
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Game Recommendation Form -->
+                <div class="recommendation-form">
+                    <h3><i class="fas fa-gamepad"></i> Need Game Recommendations?</h3>
+                    <p>Bingung mau main game apa? Beri tahu preferensi mu dan kami rekomendasikan game yang cocok!</p>
+                    
+                    <form id="recommendForm">
+                        <div class="form-group">
+                            <label>Genre Favorit:</label>
+                            <select id="genreSelect">
+                                <option value="">Pilih Genre</option>
+                                <option>FPS/Shooter</option>
+                                <option>MOBA</option>
+                                <option>Battle Royale</option>
+                                <option>RPG</option>
+                                <option>Racing</option>
+                                <option>Strategy</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label>Waktu Main per Hari:</label>
+                            <select id="timeSelect">
+                                <option value="">Pilih Waktu</option>
+                                <option>1-2 jam</option>
+                                <option>3-4 jam</option>
+                                <option>5+ jam</option>
+                                <option>Weekend only</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label>Main Sendiri atau Squad?</label>
+                            <select id="playStyleSelect">
+                                <option value="">Pilih Style</option>
+                                <option>Solo Player</option>
+                                <option>With Friends</option>
+                                <option>Looking for Squad</option>
+                            </select>
+                        </div>
+                        
+                        <button type="submit" class="btn-get-recommendation">
+                            <i class="fas fa-magic"></i> Get Recommendations
+                        </button>
+                    </form>
+                    
+                    <div class="location-based">
+                        <p><i class="fas fa-map-marker-alt"></i> <strong>Bonus:</strong> Dapatkan rekomendasi game populer di daerahmu!</p>
+                        <button class="btn-local-games" onclick="getLocalGameTrends()">
+                            <i class="fas fa-location-crosshairs"></i> Show Local Trends
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </article>
+    </main>
+
+    <footer class="gaming-footer">
+        <!-- Sama seperti sebelumnya -->
+    </footer>
+
+    <script src="track.js"></script>
+    <script>
+        // Track artikel view
+        setTimeout(() => {
+            if (window.gamerTracker) {
+                window.gamerTracker.trackEvent('article_viewed', {
+                    article: 'New Games 2024',
+                    category: 'Game News'
+                });
+            }
+        }, 1000);
+        
+        // Download game function
+        function downloadGame(gameName) {
+            alert(`🎮 Downloading ${gameName}... Redirecting to Play Store`);
+            
+            if (window.gamerTracker) {
+                window.gamerTracker.trackEvent('game_download', {
+                    game: gameName,
+                    article: 'New Games 2024'
+                });
+            }
+        }
+        
+        // Game recommendation form
+        document.getElementById('recommendForm').onsubmit = function(e) {
+            e.preventDefault();
+            
+            const genre = document.getElementById('genreSelect').value;
+            const time = document.getElementById('timeSelect').value;
+            const style = document.getElementById('playStyleSelect').value;
+            
+            if (!genre || !time || !style) {
+                alert('Please fill all fields!');
+                return;
+            }
+            
+            alert(`🎮 Generating game recommendations for you...\n\nGenre: ${genre}\nTime: ${time}\nStyle: ${style}`);
+            
+            if (window.gamerTracker) {
+                window.gamerTracker.trackEvent('game_recommendation', {
+                    genre: genre,
+                    playTime: time,
+                    playStyle: style
+                });
+            }
+        };
+        
+        // Local game trends
+        function getLocalGameTrends() {
+            alert('📍 Detecting your location for local game trends...');
+            
+            if (navigator.geolocation) {
+                navigator.geolocation.getCurrentPosition(
+                    (position) => {
+                        alert(`🎮 Showing popular games in your area...`);
+                        
+                        if (window.gamerTracker) {
+                            window.gamerTracker.trackEvent('local_trends_requested', {
+                                coordinates: `${position.coords.latitude}, ${position.coords.longitude}`
+                            });
+                        }
+                    },
+                    () => {
+                        alert('Please allow location access to see local trends');
+                    }
+                );
+            }
+        }
+    </script>
+    
+    <style>
+        .article-category.news {
+            background: #00ff88;
+        }
+        
+        .games-list {
+            margin: 40px 0;
+        }
+        
+        .game-card {
+            background: #0a0a14;
+            border-radius: 15px;
+            padding: 25px;
+            margin-bottom: 20px;
+            display: flex;
+            gap: 20px;
+            border: 1px solid #2a2a3e;
+            transition: all 0.3s;
+        }
+        
+        .game-card:hover {
+            border-color: #00ff88;
+            transform: translateY(-5px);
+        }
+        
+        .game-number {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(45deg, #ff4757, #ff6b81);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            font-weight: bold;
+        }
+        
+        .game-info {
+            flex: 1;
+        }
+        
+        .game-info h3 {
+            font-size: 1.5rem;
+            margin-bottom: 10px;
+            color: white;
+        }
+        
+        .game-meta {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 15px;
+        }
+        
+        .game-meta span {
+            padding: 5px 10px;
+            border-radius: 15px;
+            font-size: 0.8rem;
+            font-weight: bold;
+        }
+        
+        .genre { background: rgba(0, 204, 255, 0.2); color: #00ccff; }
+        .size { background: rgba(255, 255, 255, 0.1); color: #b0b0d0; }
+        .free { background: rgba(0, 255, 136, 0.2); color: #00ff88; }
+        
+        .game-info p {
+            color: #b0b0d0;
+            margin-bottom: 20px;
+            line-height: 1.6;
+        }
+        
+        .btn-download {
+            padding: 10px 20px;
+            background: linear-gradient(45deg, #00ff88, #00ccff);
+            border: none;
+            border-radius: 8px;
+            color: #1a1a2e;
+            font-weight: bold;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            transition: all 0.3s;
+        }
+        
+        .btn-download:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0, 255, 136, 0.3);
+        }
+        
+        .recommendation-form {
+            background: rgba(0, 204, 255, 0.1);
+            padding: 30px;
+            border-radius: 15px;
+            margin: 40px 0;
+        }
+        
+        .recommendation-form h3 {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 15px;
+            color: white;
+        }
+        
+        .recommendation-form h3 i {
+            color: #00ccff;
+        }
+        
+        .recommendation-form p {
+            color: #b0b0d0;
+            margin-bottom: 30px;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: white;
+        }
+        
+        .form-group select {
+            width: 100%;
+            padding: 15px;
+            background: #0a0a14;
+            border: 1px solid #2a2a3e;
+            border-radius: 8px;
+            color: white;
+            font-size: 1rem;
+        }
+        
+        .form-group select:focus {
+            outline: none;
+            border-color: #00ff88;
+        }
+        
+        .btn-get-recommendation {
+            width: 100%;
+            padding: 15px;
+            background: linear-gradient(45deg, #ff4757, #ff6b81);
+            border: none;
+            border-radius: 8px;
+            color: white;
+            font-weight: bold;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            transition: all 0.3s;
+            margin-top: 20px;
+        }
+        
+        .btn-get-recommendation:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(255, 71, 87, 0.3);
+        }
+        
+        .location-based {
+            margin-top: 30px;
+            padding: 20px;
+            background: rgba(0, 255, 136, 0.1);
+            border-radius: 10px;
+            text-align: center;
+            border: 1px solid #00ff88;
+        }
+        
+        .location-based p {
+            margin-bottom: 15px;
+            color: #b0b0d0;
+        }
+        
+        .btn-local-games {
+            padding: 12px 25px;
+            background: transparent;
+            border: 2px solid #00ff88;
+            color: #00ff88;
+            border-radius: 8px;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            transition: all 0.3s;
+        }
+        
+        .btn-local-games:hover {
+            background: #00ff88;
+            color: #1a1a2e;
+        }
+    </style>
+</body>
+</html>

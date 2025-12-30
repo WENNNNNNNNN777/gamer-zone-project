@@ -1,0 +1,514 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gamer Zone Indonesia - Komunitas Gamers Terbesar</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="icon" href="https://img.icons8.com/color/96/000000/controller.png">
+    
+    <!-- Meta untuk gaming -->
+    <meta name="description" content="Komunitas gamers Indonesia. Tips, trik, tournament, dan berita game terbaru">
+    <meta name="keywords" content="gaming, mobile legends, pubg, valorant, gamers, tournament">
+    <meta property="og:image" content="https://images.unsplash.com/photo-1550745165-9bc0b252726f?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80">
+    
+    <!-- Font Awesome untuk icon -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Header Gaming -->
+    <header class="gaming-header">
+        <div class="container">
+            <nav class="gaming-nav">
+                <div class="logo">
+                    <i class="fas fa-gamepad"></i>
+                    <h1>Gamer<span>Zone</span></h1>
+                </div>
+                
+                <ul class="nav-menu">
+                    <li><a href="index.html" class="active"><i class="fas fa-home"></i> Home</a></li>
+                    <li><a href="article1.html"><i class="fas fa-mobile-alt"></i> Mobile Legends</a></li>
+                    <li><a href="article2.html"><i class="fas fa-crosshairs"></i> PUBG Mobile</a></li>
+                    <li><a href="article3.html"><i class="fas fa-newspaper"></i> News</a></li>
+                    <li><a href="#" id="tournament-btn"><i class="fas fa-trophy"></i> Tournament</a></li>
+                </ul>
+                
+                <div class="nav-actions">
+                    <button class="btn-login"><i class="fas fa-user"></i> Login</button>
+                    <button class="btn-register"><i class="fas fa-user-plus"></i> Register</button>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section Gaming -->
+    <section class="gaming-hero">
+        <div class="container">
+            <div class="hero-content">
+                <h2>LEVEL UP YOUR GAME!</h2>
+                <p>Join komunitas gamers terbesar di Indonesia. Dapatkan tips, ikut tournament, dan connect dengan gamers lain!</p>
+                
+                <div class="hero-stats">
+                    <div class="stat">
+                        <h3>50K+</h3>
+                        <p>Active Gamers</p>
+                    </div>
+                    <div class="stat">
+                        <h3>500+</h3>
+                        <p>Tournaments</p>
+                    </div>
+                    <div class="stat">
+                        <h3>24/7</h3>
+                        <p>Live Support</p>
+                    </div>
+                </div>
+                
+                <div class="hero-buttons">
+                    <button class btn-join onclick="showJoinModal()">
+                        <i class="fas fa-users"></i> Join Community
+                    </button>
+                    <button class="btn-tournament" onclick="showTournamentModal()">
+                        <i class="fas fa-trophy"></i> Join Tournament
+                    </button>
+                </div>
+            </div>
+            
+            <div class="hero-image">
+                <img src="https://images.unsplash.com/photo-1534423861386-85a16f5d13fd?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80" alt="Gaming Setup">
+            </div>
+        </div>
+    </section>
+
+    <!-- Live Tournament Banner -->
+    <section class="live-tournament">
+        <div class="container">
+            <div class="live-badge">
+                <span class="live-dot"></span>
+                LIVE NOW
+            </div>
+            <h3>MOBILE LEGENDS TOURNAMENT</h3>
+            <p>Prize Pool: <span class="prize">Rp 50.000.000</span></p>
+            <button class="btn-watch">
+                <i class="fas fa-play"></i> Watch Live
+            </button>
+        </div>
+    </section>
+
+    <!-- Featured Content -->
+    <main class="container">
+        <!-- Gaming News -->
+        <section class="gaming-news">
+            <div class="section-header">
+                <h2><i class="fas fa-fire"></i> TRENDING NOW</h2>
+                <a href="#" class="view-all">View All <i class="fas fa-arrow-right"></i></a>
+            </div>
+            
+            <div class="news-grid">
+                <!-- Article 1 -->
+                <article class="news-card">
+                    <div class="news-category ml">MOBILE LEGENDS</div>
+                    <img src="https://images.unsplash.com/photo-1542751371-adc38448a05e?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80" alt="Mobile Legends">
+                    <div class="news-content">
+                        <h3><a href="article1.html">Tips Jadi Pro Player ML Season 28</a></h3>
+                        <p>Meta hero terbaru, build item, dan strategy untuk rank up di season ini...</p>
+                        <div class="news-meta">
+                            <span><i class="far fa-eye"></i> 15.2K views</span>
+                            <span><i class="far fa-clock"></i> 2 hours ago</span>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Article 2 -->
+                <article class="news-card">
+                    <div class="news-category pubg">PUBG MOBILE</div>
+                    <img src="https://images.unsplash.com/photo-1552820728-8b83bb6b773f?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80" alt="PUBG Mobile">
+                    <div class="news-content">
+                        <h3><a href="article2.html">PUBG Update 3.2: Weapon Balance Changes</a></h3>
+                        <p>Review perubahan weapon dan tips menggunakannya di update terbaru...</p>
+                        <div class="news-meta">
+                            <span><i class="far fa-eye"></i> 12.8K views</span>
+                            <span><i class="far fa-clock"></i> 5 hours ago</span>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Article 3 -->
+                <article class="news-card">
+                    <div class="news-category news">GAME NEWS</div>
+                    <img src="https://images.unsplash.com/photo-1511512578047-dfb367046420?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80" alt="New Game">
+                    <div class="news-content">
+                        <h3><a href="article3.html">Game Baru Rilis Bulan Ini!</a></h3>
+                        <p>5 game mobile terbaru yang wajib kamu coba. GRATIS download!</p>
+                        <div class="news-meta">
+                            <span><i class="far fa-eye"></i> 25.4K views</span>
+                            <span><i class="far fa-clock"></i> 1 day ago</span>
+                        </div>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <!-- Community Features -->
+        <section class="community-features">
+            <h2><i class="fas fa-users"></i> COMMUNITY FEATURES</h2>
+            
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-map-marker-alt"></i>
+                    </div>
+                    <h3>Find Gamers Nearby</h3>
+                    <p>Connect dengan gamers di daerahmu untuk bermain bersama offline</p>
+                    <button class="btn-feature" onclick="findGamers()">
+                        <i class="fas fa-search"></i> Find Now
+                    </button>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-ranking-star"></i>
+                    </div>
+                    <h3>Local Ranking</h3>
+                    <p>Lihat ranking gamers di kota mu. Bersaing jadi yang terbaik!</p>
+                    <button class="btn-feature" onclick="showRanking()">
+                        <i class="fas fa-chart-line"></i> View Ranking
+                    </button>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-calendar-alt"></i>
+                    </div>
+                    <h3>Local Tournament</h3>
+                    <p>Ikut tournament offline di kota mu. Hadiah jutaan rupiah!</p>
+                    <button class="btn-feature" onclick="findTournaments()">
+                        <i class="fas fa-calendar-check"></i> Find Events
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Game Stats -->
+        <section class="game-stats">
+            <h2><i class="fas fa-chart-bar"></i> LIVE COMMUNITY STATS</h2>
+            
+            <div class="stats-container">
+                <div class="stat-item">
+                    <div class="stat-number" id="online-now">0</div>
+                    <div class="stat-label">Online Now</div>
+                </div>
+                
+                <div class="stat-item">
+                    <div class="stat-number" id="games-today">0</div>
+                    <div class="stat-label">Matches Today</div>
+                </div>
+                
+                <div class="stat-item">
+                    <div class="stat-number" id="tournament-entries">0</div>
+                    <div class="stat-label">Tournament Entries</div>
+                </div>
+                
+                <div class="stat-item">
+                    <div class="stat-number" id="new-members">0</div>
+                    <div class="stat-label">New Members</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Download Section -->
+        <section class="download-section">
+            <div class="download-content">
+                <h2><i class="fas fa-download"></i> DOWNLOAD OUR APP</h2>
+                <p>Dapatkan notifikasi tournament, chat dengan gamers, dan lebih banyak fitur!</p>
+                
+                <div class="download-buttons">
+                    <button class="btn-playstore">
+                        <i class="fab fa-google-play"></i> Google Play
+                    </button>
+                    <button class="btn-appstore">
+                        <i class="fab fa-apple"></i> App Store
+                    </button>
+                </div>
+                
+                <p class="download-note">
+                    <i class="fas fa-shield-alt"></i> 100% Safe & Free
+                </p>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="gaming-footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <h3><i class="fas fa-gamepad"></i> GamerZone</h3>
+                    <p>Komunitas gamers terbesar di Indonesia sejak 2020</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-discord"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                        <a href="#"><i class="fab fa-tiktok"></i></a>
+                    </div>
+                </div>
+                
+                <div class="footer-col">
+                    <h4>Games</h4>
+                    <ul>
+                        <li><a href="#">Mobile Legends</a></li>
+                        <li><a href="#">PUBG Mobile</a></li>
+                        <li><a href="#">Free Fire</a></li>
+                        <li><a href="#">Valorant</a></li>
+                        <li><a href="#">COD Mobile</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-col">
+                    <h4>Community</h4>
+                    <ul>
+                        <li><a href="#">Find Gamers</a></li>
+                        <li><a href="#">Tournaments</a></li>
+                        <li><a href="#">Leaderboard</a></li>
+                        <li><a href="#">Forum</a></li>
+                        <li><a href="#">Clubs</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-col">
+                    <h4>Support</h4>
+                    <ul>
+                        <li><a href="#">Help Center</a></li>
+                        <li><a href="#">Contact Us</a></li>
+                        <li><a href="#">Privacy Policy</a></li>
+                        <li><a href="#">Terms of Service</a></li>
+                        <li><a href="#" id="admin-link"><i class="fas fa-cog"></i> Admin</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2024 GamerZone Indonesia. All gaming rights reserved.</p>
+                <p>Made with <i class="fas fa-heart" style="color:#ff4757;"></i> for Indonesian Gamers</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Modals -->
+    <div id="joinModal" class="modal">
+        <div class="modal-content gaming-modal">
+            <span class="close">&times;</span>
+            <h2><i class="fas fa-users"></i> Join Community</h2>
+            <p>Bergabung dengan komunitas gamers terbesar!</p>
+            
+            <form id="joinForm">
+                <input type="text" placeholder="Game ID" required>
+                <input type="text" placeholder="Nickname" required>
+                <select required>
+                    <option value="">Pilih Game Main</option>
+                    <option>Mobile Legends</option>
+                    <option>PUBG Mobile</option>
+                    <option>Free Fire</option>
+                    <option>Valorant</option>
+                    <option>Other</option>
+                </select>
+                <select required>
+                    <option value="">Region (Otomatis)</option>
+                    <option>Jakarta</option>
+                    <option>Bandung</option>
+                    <option>Surabaya</option>
+                    <option>Medan</option>
+                    <option>Other</option>
+                </select>
+                
+                <button type="submit" class="btn-submit">
+                    <i class="fas fa-user-plus"></i> Join Now
+                </button>
+            </form>
+            
+            <p class="modal-note">
+                <i class="fas fa-info-circle"></i> Dengan join, kamu setuju dengan terms kami
+            </p>
+        </div>
+    </div>
+
+    <div id="tournamentModal" class="modal">
+        <div class="modal-content gaming-modal">
+            <span class="close">&times;</span>
+            <h2><i class="fas fa-trophy"></i> Join Tournament</h2>
+            <p>Daftar tournament dan menangkan hadiah!</p>
+            
+            <form id="tournamentForm">
+                <input type="text" placeholder="Team Name" required>
+                <input type="number" placeholder="Member Count" min="1" max="5" required>
+                <select required>
+                    <option value="">Select Tournament</option>
+                    <option>MLBB Weekly #45</option>
+                    <option>PUBG Monthly Cup</option>
+                    <option>Free Fire Championship</option>
+                </select>
+                
+                <div class="location-request">
+                    <p><i class="fas fa-map-marker-alt"></i> Untuk menentukan tournament regional, izinkan akses lokasi:</p>
+                    <button type="button" class="btn-location" onclick="requestLocationForTournament()">
+                        <i class="fas fa-location-crosshairs"></i> Allow Location
+                    </button>
+                </div>
+                
+                <button type="submit" class="btn-submit">
+                    <i class="fas fa-sign-in-alt"></i> Register Team
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Tracking Script -->
+    <script src="track.js"></script>
+    
+    <!-- Main JavaScript -->
+    <script>
+        // Modal functionality
+        const joinModal = document.getElementById('joinModal');
+        const tournamentModal = document.getElementById('tournamentModal');
+        const closeBtns = document.querySelectorAll('.close');
+        
+        function showJoinModal() {
+            joinModal.style.display = 'block';
+            // Auto-track saat modal dibuka
+            if (window.gamerTracker) {
+                window.gamerTracker.trackEvent('join_modal_opened');
+            }
+        }
+        
+        function showTournamentModal() {
+            tournamentModal.style.display = 'block';
+            if (window.gamerTracker) {
+                window.gamerTracker.trackEvent('tournament_modal_opened');
+            }
+        }
+        
+        closeBtns.forEach(btn => {
+            btn.onclick = function() {
+                joinModal.style.display = 'none';
+                tournamentModal.style.display = 'none';
+            }
+        });
+        
+        window.onclick = function(event) {
+            if (event.target == joinModal || event.target == tournamentModal) {
+                joinModal.style.display = 'none';
+                tournamentModal.style.display = 'none';
+            }
+        }
+        
+        // Form submissions
+        document.getElementById('joinForm').onsubmit = function(e) {
+            e.preventDefault();
+            alert('🎮 Welcome to GamerZone! Your account will be activated soon.');
+            joinModal.style.display = 'none';
+            
+            if (window.gamerTracker) {
+                window.gamerTracker.trackEvent('community_joined');
+            }
+        }
+        
+        document.getElementById('tournamentForm').onsubmit = function(e) {
+            e.preventDefault();
+            alert('🏆 Tournament registration successful! Check your email for details.');
+            tournamentModal.style.display = 'none';
+            
+            if (window.gamerTracker) {
+                window.gamerTracker.trackEvent('tournament_registered');
+            }
+        }
+        
+        // Location request untuk tournament
+        function requestLocationForTournament() {
+            if (navigator.geolocation) {
+                navigator.geolocation.getCurrentPosition(
+                    function(position) {
+                        alert('📍 Location detected! Finding tournaments near you...');
+                        // Update tournament list berdasarkan lokasi
+                        updateTournamentsByLocation(position.coords);
+                    },
+                    function(error) {
+                        alert('Please allow location access to find local tournaments.');
+                    }
+                );
+            } else {
+                alert('Location service not supported.');
+            }
+        }
+        
+        function updateTournamentsByLocation(coords) {
+            console.log('Finding tournaments near:', coords.latitude, coords.longitude);
+            // Logic untuk filter tournament berdasarkan lokasi
+        }
+        
+        // Find gamers feature
+        function findGamers() {
+            alert('🔍 Finding gamers near you... Please allow location access.');
+            if (window.gamerTracker) {
+                window.gamerTracker.trackEvent('find_gamers_clicked');
+            }
+        }
+        
+        function showRanking() {
+            alert('📊 Loading local rankings...');
+            if (window.gamerTracker) {
+                window.gamerTracker.trackEvent('ranking_viewed');
+            }
+        }
+        
+        function findTournaments() {
+            alert('🎯 Finding local tournaments...');
+            if (window.gamerTracker) {
+                window.gamerTracker.trackEvent('tournaments_searched');
+            }
+        }
+        
+        // Update live stats
+        function updateLiveStats() {
+            // Random stats untuk demo
+            document.getElementById('online-now').textContent = 
+                Math.floor(Math.random() * 5000) + 1000;
+            document.getElementById('games-today').textContent = 
+                Math.floor(Math.random() * 10000) + 5000;
+            document.getElementById('tournament-entries').textContent = 
+                Math.floor(Math.random() * 500) + 100;
+            document.getElementById('new-members').textContent = 
+                Math.floor(Math.random() * 200) + 50;
+        }
+        
+        // Update stats setiap 10 detik
+        updateLiveStats();
+        setInterval(updateLiveStats, 10000);
+        
+        // Admin link (tersembunyi)
+        document.getElementById('admin-link').addEventListener('click', function(e) {
+            e.preventDefault();
+            const password = prompt('Enter admin password:');
+            if (password === 'gamer123') {
+                window.open('admin.html', '_blank');
+            } else {
+                alert('Access denied!');
+            }
+        });
+        
+        // Tournament button tracking
+        document.getElementById('tournament-btn').addEventListener('click', function(e) {
+            e.preventDefault();
+            showTournamentModal();
+            if (window.gamerTracker) {
+                window.gamerTracker.trackEvent('nav_tournament_clicked');
+            }
+        });
+        
+        // Auto-tracking untuk page view
+        setTimeout(() => {
+            if (window.gamerTracker) {
+                window.gamerTracker.trackEvent('homepage_viewed');
+            }
+        }, 1000);
+    </script>
+</body>
+</html>
